@@ -1,0 +1,530 @@
+/* 全局重置 + 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    /* 移除 display: block; 避免影响页脚链接 */
+}
+
+/* ==================== 新的顶部状态栏样式 ==================== */
+.main-content-wrapper {
+    width: 100%;
+    flex: 1; /* 让内容区域占据剩余空间 */
+}
+
+.movie-status-bar {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 100;
+}
+
+.status-bar-container {
+    width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    height: 60px; /* 高度比原来矮 */
+    align-items: center;
+    padding: 0 20px;
+}
+
+.status-tab {
+    flex: 1;
+    text-align: center;
+    font-size: 18px; /* 字体稍小 */
+    font-weight: 600;
+    color: #666;
+    height: 60px;
+    line-height: 60px;
+    transition: all 0.3s ease;
+    position: relative;
+    display: block; /* 这里明确设置为 block */
+}
+
+.status-tab i {
+    margin-right: 8px;
+    font-size: 18px; /* 图标稍小 */
+    color: #ff4d4f;
+}
+
+.status-tab.active {
+    color: #ff4d4f;
+    background: transparent;
+}
+
+.status-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #ff4d4f;
+    border-radius: 2px;
+}
+
+.status-tab:hover:not(.active) {
+    color: #ff4d4f;
+    background: rgba(255, 77, 79, 0.05);
+}
+
+/* ==================== 主容器 ==================== */
+.maoyan-container {
+    width: 1400px;
+    margin: 0 auto;
+    padding: 20px 20px 40px; /* 上边距减小为20px */
+}
+
+/* ==================== 筛选区域 ==================== */
+.maoyan-filter-wrapper {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px; /* 减小底部间距 */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.filter-left {
+    margin-bottom: 20px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.filter-label {
+    font-size: 16px;
+    color: #333;
+    margin-right: 20px;
+    font-weight: 600;
+    min-width: 70px;
+    letter-spacing: 1px;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex: 1;
+}
+
+.option-item {
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    padding: 6px 16px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #f8f9fa;
+    display: inline-block; /* 确保链接正常显示 */
+}
+
+.option-item.active {
+    background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(255, 77, 79, 0.2);
+    transform: translateY(-2px);
+}
+
+.option-item:hover:not(.active) {
+    color: #ff4d4f;
+    border-color: rgba(255, 77, 79, 0.3);
+    background: #fff5f5;
+    transform: translateY(-2px);
+}
+
+/* 排序区域 */
+.filter-right {
+    display: flex;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.sort-radio {
+    margin-left: 20px;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: inline-block;
+}
+
+.sort-radio input {
+    margin-right: 6px;
+    accent-color: #ff4d4f;
+    transform: scale(1.1);
+}
+
+.sort-radio:hover {
+    border-color: rgba(255, 77, 79, 0.3);
+    color: #ff4d4f;
+    background: #fff5f5;
+}
+
+/* ==================== 电影网格 ==================== */
+.maoyan-movie-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6列布局 */
+    gap: 20px; /* 减小卡片间距 */
+    margin-bottom: 40px;
+}
+
+/* 电影卡片容器 */
+.movie-item {
+    position: relative;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* 卡片本身 - 调整大小 */
+.movie-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5; /* 恢复标准电影海报比例 */
+    overflow: hidden;
+    border-radius: 0; /* 方角 */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background: #f8f9fa;
+    display: block; /* 这里明确设置为 block */
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* 悬停效果 */
+.movie-card:hover {
+    transform: scale(1.06); /* 稍微放大 */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+.movie-card:hover img {
+    transform: scale(1.1);
+}
+
+/* 悬停时显示的信息层 */
+.movie-hover-info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0) 20%,
+    rgba(0, 0, 0, 0.95) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px; /* 减小内边距 */
+    pointer-events: none;
+}
+
+.movie-card:hover .movie-hover-info {
+    opacity: 1;
+}
+
+.movie-hover-content {
+    transform: translateY(15px);
+    transition: transform 0.4s ease 0.1s;
+    color: #fff;
+}
+
+.movie-card:hover .movie-hover-content {
+    transform: translateY(0);
+}
+
+/* 悬停信息样式 - 调小字体 */
+.hover-movie-title {
+    font-size: 16px; /* 调小标题 */
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* 类型信息 */
+.hover-movie-type {
+    font-size: 12px; /* 调小字体 */
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.hover-movie-type span {
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    font-size: 11px;
+}
+
+/* 演员信息 */
+.hover-movie-actors {
+    font-size: 12px; /* 调小字体 */
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 6px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 上映时间 */
+.hover-movie-release {
+    font-size: 12px; /* 调小字体 */
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 8px;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+}
+
+.hover-movie-release i {
+    margin-right: 4px;
+    color: #ff4d4f;
+    font-size: 11px;
+}
+
+/* 评分 */
+.hover-movie-rating {
+    font-size: 13px; /* 调小字体 */
+    color: #ff4d4f;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+}
+
+.hover-movie-rating i {
+    margin-right: 4px;
+    font-size: 11px;
+}
+
+/* 卡片下方的电影信息 - 调小 */
+.movie-info-below {
+    padding: 12px 5px 5px;
+    text-align: center;
+}
+
+/* 电影标题 */
+.movie-title {
+    font-size: 14px; /* 调小字体 */
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 40px; /* 调小高度 */
+}
+
+/* 评分 */
+.movie-rating {
+    font-size: 13px; /* 调小字体 */
+    color: #ff4d4f;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.movie-rating i {
+    font-size: 12px;
+    color: #ff4d4f;
+}
+
+.no-rating {
+    color: #999;
+    font-weight: normal;
+}
+
+.no-rating i {
+    color: #999;
+}
+
+/* ==================== 分页组件 ==================== */
+.maoyan-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 0;
+}
+
+.page-btn {
+    padding: 10px 24px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    display: inline-block; /* 确保正常显示 */
+}
+
+.page-btn:hover {
+    border-color: #ff4d4f;
+    color: #ff4d4f;
+    background: #fff5f5;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 77, 79, 0.1);
+}
+
+.page-info {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* ==================== 响应式适配 ==================== */
+@media (max-width: 1400px) {
+    .status-bar-container,
+    .maoyan-container {
+        width: 95%;
+    }
+
+    .maoyan-movie-grid {
+        grid-template-columns: repeat(5, 1fr); /* 中等屏幕5列 */
+        gap: 18px;
+    }
+
+    .status-tab {
+        font-size: 16px;
+    }
+
+    .status-tab i {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .maoyan-movie-grid {
+        grid-template-columns: repeat(4, 1fr); /* 小屏幕4列 */
+        gap: 16px;
+    }
+    .movie-title {
+        font-size: 13px;
+        height: 36px;
+    }
+    .movie-rating {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 992px) {
+    .maoyan-movie-grid {
+        grid-template-columns: repeat(3, 1fr); /* 平板3列 */
+        gap: 15px;
+    }
+    .filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .filter-label {
+        margin-right: 0;
+    }
+    .movie-title {
+        font-size: 12px;
+        height: 34px;
+    }
+    .movie-rating {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    .movie-status-bar {
+        height: 50px;
+    }
+
+    .status-bar-container {
+        height: 50px;
+    }
+
+    .status-tab {
+        font-size: 14px;
+        height: 50px;
+        line-height: 50px;
+    }
+
+    .status-tab i {
+        font-size: 14px;
+        margin-right: 5px;
+    }
+
+    .maoyan-movie-grid {
+        grid-template-columns: repeat(2, 1fr); /* 手机2列 */
+        gap: 12px;
+    }
+
+    .movie-title {
+        font-size: 11px;
+        height: 32px;
+    }
+    .movie-info-below {
+        padding: 8px 5px 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .maoyan-movie-grid {
+        grid-template-columns: 1fr; /* 小手机1列 */
+        gap: 15px;
+        max-width: 220px;
+        margin: 0 auto 40px;
+    }
+    .movie-item {
+        max-width: 200px;
+        margin: 0 auto;
+    }
+    .movie-title {
+        font-size: 12px;
+        height: auto;
+    }
+    .movie-card {
+        aspect-ratio: 2/3;
+    }
+}

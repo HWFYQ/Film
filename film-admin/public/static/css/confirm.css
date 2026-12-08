@@ -1,0 +1,549 @@
+/* confirm.css - 现代化支付确认页面样式 */
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* 页面容器样式 */
+.page-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 页面内容区域 */
+.page-content {
+    flex: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* 卡片通用样式 */
+.card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+/* 倒计时条 - 重新设计 */
+.countdown-bar {
+    background: linear-gradient(90deg, #fff9e6 0%, #fff3cc 100%);
+    padding: 20px;
+    text-align: center;
+    color: #e67e22;
+    font-size: 16px;
+    margin: 20px auto 30px;
+    max-width: 900px;
+    border-radius: 12px;
+    border: 2px solid #ffd166;
+    position: relative;
+    overflow: hidden;
+}
+
+.countdown-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.warning-icon {
+    margin-right: 10px;
+    font-size: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+#countdown {
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 20px;
+    font-family: 'Courier New', monospace;
+    background: rgba(231, 76, 60, 0.1);
+    padding: 4px 12px;
+    border-radius: 8px;
+    margin: 0 5px;
+    display: inline-block;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px rgba(231, 76, 60, 0.4);
+    }
+    to {
+        box-shadow: 0 0 15px rgba(231, 76, 60, 0.6);
+    }
+}
+
+/* 订单信息卡片 */
+.order-info {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+}
+
+.order-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.order-icon {
+    color: #3498db;
+    font-size: 24px;
+}
+
+.order-left span {
+    color: #34495e;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.order-no {
+    color: #2c3e50;
+    font-weight: 600;
+    background: #ecf0f1;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-left: 5px;
+}
+
+.order-amount {
+    color: #e74c3c;
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #e74c3c, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    padding-right: 10px;
+}
+
+.order-amount::after {
+    content: '💰';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+}
+
+/* 支付方式选择 - 重新设计 */
+.payment-method {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    padding: 30px;
+}
+
+.method-header {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.method-header::before {
+    content: '💳';
+    font-size: 20px;
+}
+
+.method-options {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    margin-top: 20px;
+}
+
+.method-item {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    background: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+.method-item:hover {
+    transform: translateY(-5px);
+    border-color: #3498db;
+    background: white;
+    box-shadow: 0 10px 25px rgba(52, 152, 219, 0.2);
+}
+
+.method-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.method-item:hover::before {
+    transform: scaleX(1);
+}
+
+.method-item input[type="radio"] {
+    display: none;
+}
+
+.method-item input[type="radio"]:checked + .method-content {
+    border-color: #2ecc71;
+    background: rgba(46, 204, 113, 0.05);
+}
+
+.method-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.method-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.wechat .method-icon {
+    color: #2ecc71;
+}
+
+.alipay .method-icon {
+    color: #1677ff;
+}
+
+.method-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.method-desc {
+    font-size: 14px;
+    color: #7f8c8d;
+    text-align: center;
+}
+
+.payment-img {
+    width: 280px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    padding: 10px;
+    background: white;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.method-item:hover .payment-img {
+    border-color: #3498db;
+    transform: scale(1.03);
+}
+
+/* 支付操作区域 - 修改布局 */
+.payment-action-container {
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.payment-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* 顶部对齐 */
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+}
+
+/* 返回修改订单链接样式 */
+.modify-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #7f8c8d;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    white-space: nowrap;
+    margin-top: 10px; /* 与按钮对齐 */
+}
+
+.modify-link:hover {
+    color: #e74c3c;
+    background: #ffeaea;
+    transform: translateX(-3px);
+    text-decoration: none;
+}
+
+.modify-link i {
+    font-size: 14px;
+}
+
+/* 右侧组 - 总价在按钮正上方 */
+.payment-right-group {
+    display: flex;
+    flex-direction: column; /* 垂直排列 */
+    align-items: flex-end; /* 右对齐 */
+    gap: 15px; /* 总价和按钮之间的间距 */
+}
+
+/* 总价部分 - 水平排列在同一行 */
+.total-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+    margin-bottom: 0; /* 移除底部间距 */
+}
+
+.total-label {
+    font-size: 16px;
+    color: #7f8c8d;
+    white-space: nowrap;
+}
+
+.total-amount-top {
+    color: #e74c3c;
+    font-size: 32px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #e74c3c, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+}
+
+/* 支付按钮 */
+.pay-btn {
+    background: linear-gradient(135deg, #2ecc71, #1abc9c);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.3);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%; /* 让按钮宽度适应内容 */
+    min-width: 160px; /* 最小宽度 */
+}
+
+.pay-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.pay-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(46, 204, 113, 0.4);
+}
+
+.pay-btn:hover::before {
+    left: 100%;
+}
+
+.pay-btn:active {
+    transform: translateY(-1px);
+}
+
+/* 支付按钮图标 */
+.pay-btn i {
+    font-size: 16px;
+}
+
+/* 支付安全提示卡片 - 已移除 */
+
+/* 页脚样式 - 添加图标居中修复 */
+footer {
+    background: #2c3e50;
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.6;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+.footer-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.footer-link {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* 修复页脚图标居中问题 */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: white;
+    font-size: 18px;
+}
+
+.social-icon:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+/* 确保FontAwesome图标在圆圈内居中 */
+.social-icon i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .page-content {
+        padding: 15px;
+    }
+
+    .order-info {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .method-options {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .payment-action {
+        flex-direction: column;
+        gap: 25px;
+        padding: 0;
+        align-items: center; /* 居中对齐 */
+    }
+
+    .modify-link {
+        align-self: center;
+        margin-top: 0;
+        order: 2; /* 在移动端放到下面 */
+    }
+
+    .payment-right-group {
+        align-items: center; /* 居中对齐 */
+        order: 1; /* 在移动端放到上面 */
+    }
+
+    .total-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+
+    .social-icons {
+        gap: 10px;
+    }
+
+    .social-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+}

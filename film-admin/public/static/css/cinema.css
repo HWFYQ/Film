@@ -1,0 +1,241 @@
+/* 公共样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+.container {
+    width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+.red-text {
+    color: #ef4238;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-left: 4px solid #ef4238;
+    padding-left: 10px;
+}
+
+/* 筛选条件区域 */
+.filter-bar {
+    background-color: #f8f8f8;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.filter-group {
+    display: flex;
+    align-items: center;
+    margin-right: 30px;
+    float: left;
+    margin-bottom: 10px;
+}
+.filter-label {
+    font-size: 14px;
+    color: #333;
+    margin-right: 10px;
+    font-weight: 500;
+}
+.filter-select {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #666;
+    background-color: #fff;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.filter-select:hover {
+    border-color: #ef4238;
+}
+.filter-btn {
+    float: left;
+    margin-left: 20px;
+    padding: 6px 20px;
+    background-color: #ef4238;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.filter-btn:hover {
+    background-color: #d83026;
+}
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* 影院列表区域 */
+.cinema-list {
+    margin-top: 20px;
+}
+.cinema-item {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+.cinema-item:hover {
+    background-color: #fafafa;
+}
+.cinema-info {
+    flex: 1;
+}
+.cinema-name {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.cinema-address, .cinema-phone {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 5px;
+}
+.cinema-tags {
+    margin-top: 10px;
+}
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-right: 8px;
+    margin-bottom: 5px;
+}
+.tag-brand {
+    border: 1px solid #ef4238;
+    color: #ef4238;
+}
+.tag-district {
+    border: 1px solid #589daf;
+    color: #589daf;
+}
+.tag-hall {
+    border: 1px solid #4CAF50;
+    color: #4CAF50;
+}
+.tag-service {
+    border: 1px solid #FF9800;
+    color: #FF9800;
+}
+
+.cinema-action {
+    text-align: right;
+    width: 200px;
+}
+.cinema-price {
+    font-size: 14px;
+    color: #ef4238;
+    margin-bottom: 10px;
+}
+.cinema-price span {
+    font-size: 22px;
+    font-weight: 700;
+}
+.btn-buy {
+    display: inline-block;
+    padding: 8px 0;
+    width: 90px;
+    background-color: #ef4238;
+    color: #fff;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+.btn-buy:hover {
+    background-color: #d83026;
+}
+
+/* 分页区域 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+.page-item {
+    margin: 0 5px;
+}
+.page-link {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+.page-link:hover {
+    border-color: #ef4238;
+    color: #ef4238;
+}
+.page-item.active .page-link {
+    background-color: #ef4238;
+    color: #fff;
+    border-color: #ef4238;
+}
+.page-link.disabled {
+    color: #999;
+    cursor: not-allowed;
+    background-color: #f8f8f8;
+}
+/* 标签式筛选样式 */
+.filter-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+.filter-title {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    margin-right: 15px;
+    min-width: 60px;
+}
+.filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+}
+.filter-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-right: 12px;
+    margin-bottom: 8px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    font-size: 14px;
+    color: #666;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.filter-tag:hover {
+    border-color: #ef4238;
+    color: #ef4238;
+}
+.filter-tag.active {
+    background-color: #ef4238;
+    color: #fff;
+    border-color: #ef4238;
+}
+/* 移除原下拉框相关样式（可选，不影响功能） */
+.filter-group {
+    display: none;
+}

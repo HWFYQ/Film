@@ -1,0 +1,641 @@
+/* 现代化支付页面样式 */
+
+/* ========== 全局样式 ========== */
+:root {
+    --primary-color: #ef4238;
+    --primary-gradient: linear-gradient(135deg, #ef4238 0%, #ff6b6b 100%);
+    --secondary-color: #4361ee;
+    --accent-color: #7209b7;
+    --light-bg: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    --dark-text: #333333;
+    --gray-text: #666666;
+    --light-text: #999999;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --card-shadow-hover: 0 15px 40px rgba(239, 66, 56, 0.15);
+    --border-radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: var(--light-bg);
+    min-height: 100vh;
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+.container {
+    width: 1200px;
+    margin: 0 auto;
+    padding: 30px 10px;
+}
+
+/* ========== 顶部导航优化 ========== */
+.top-nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+}
+
+.nav-container {
+    width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-item {
+    color: var(--dark-text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-item:hover {
+    color: var(--primary-color);
+    background: rgba(239, 66, 56, 0.05);
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    background: var(--primary-gradient);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    border-radius: 1px;
+}
+
+.nav-item:hover::after {
+    transform: scaleX(1);
+}
+
+.app-download-nav {
+    margin-left: auto;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: linear-gradient(white, white) padding-box,
+    var(--primary-gradient) border-box;
+    transition: var(--transition);
+}
+
+.app-download-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 66, 56, 0.2);
+}
+
+/* ========== 步骤指示器美化 ========== */
+.step-indicator {
+    display: flex;
+    align-items: center;
+    margin: 40px auto 50px;
+    position: relative;
+    padding: 0 30px;
+    max-width: 900px;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+}
+
+.step-line {
+    height: 3px;
+    flex: 1;
+    background: linear-gradient(90deg, #eee 0%, #eee 100%);
+    border-radius: 2px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.step-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--primary-gradient);
+    transition: width 0.6s ease;
+}
+
+.step-line.active::after {
+    width: 100%;
+}
+
+.step-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: var(--light-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 18px;
+    border: 3px solid white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+    position: relative;
+    z-index: 1;
+}
+
+.step-circle.active {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 0 20px rgba(239, 66, 56, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 66, 56, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(239, 66, 56, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 66, 56, 0);
+    }
+}
+
+.step-text {
+    color: var(--light-text);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    padding-top: 5px;
+}
+
+.step-text.active {
+    color: var(--primary-color);
+    font-weight: 600;
+    transform: translateY(-2px);
+}
+
+.step-text::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    background: var(--primary-color);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.step-text.active::before {
+    opacity: 1;
+    top: -5px;
+}
+
+/* ========== 支付提示区域美化 ========== */
+.pay-tips {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 0 10px;
+}
+
+.tip-urgent {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 25px 30px;
+    color: var(--dark-text);
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    box-shadow: var(--card-shadow);
+    border-left: 6px solid var(--primary-color);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.tip-urgent:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.tip-urgent::before {
+    content: '⏰';
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    opacity: 0.1;
+}
+
+.tip-normal {
+    color: var(--gray-text);
+    font-size: 14px;
+    padding: 20px 30px;
+    background: var(--card-bg);
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: var(--transition);
+}
+
+.tip-normal:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.tip-normal::before {
+    content: '⚠';
+    font-size: 24px;
+    color: #ff9500;
+}
+
+/* ========== 倒计时美化 ========== */
+.countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0 8px;
+    vertical-align: middle;
+}
+
+.countdown-box {
+    width: 36px;
+    height: 48px;
+    background: var(--primary-gradient);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(239, 66, 56, 0.2);
+    transition: var(--transition);
+}
+
+.countdown-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.countdown-digit {
+    color: white;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== 订单信息区域美化 ========== */
+.order-info {
+    max-width: 1200px;
+    margin: 40px auto 30px;
+    padding: 0 10px;
+}
+
+.info-list {
+    list-style: none;
+    background: var(--card-bg);
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.info-list:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-5px);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    padding: 25px 30px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-size: 16px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--primary-gradient);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.info-item:hover {
+    background: rgba(239, 66, 56, 0.02);
+    padding-left: 40px;
+    transform: translateX(5px);
+}
+
+.info-item:hover::before {
+    transform: scaleY(1);
+}
+
+.info-item:hover .info-icon {
+    transform: scale(1.2) rotate(5deg);
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 66, 56, 0.3);
+}
+
+.info-label {
+    width: 100px;
+    color: var(--gray-text);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(239, 66, 56, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.info-content {
+    color: var(--dark-text);
+    flex: 1;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+/* ========== 支付底部区域美化 ========== */
+.pay-footer {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.total-price {
+    font-size: 20px;
+    color: var(--gray-text);
+    font-weight: 500;
+    padding: 15px 0;
+    transition: var(--transition);
+    text-align: right;
+    width: 100%;
+    border-top: 2px solid rgba(239, 66, 56, 0.1);
+    padding-top: 25px;
+}
+
+.total-price span {
+    font-size: 36px;
+    font-weight: 700;
+    margin-left: 8px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 10px rgba(239, 66, 56, 0.1);
+}
+
+.pay-btn {
+    width: 200px;
+    height: 60px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(239, 66, 56, 0.3);
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.pay-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.7s ease;
+}
+
+.pay-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(239, 66, 56, 0.4);
+}
+
+.pay-btn:hover::before {
+    left: 100%;
+}
+
+.pay-btn:active {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 66, 56, 0.3);
+}
+
+.pay-btn:disabled {
+    background: linear-gradient(135deg, #cccccc 0%, #999999 100%);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.pay-btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.pay-btn:disabled::before {
+    display: none;
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 1240px) {
+    .container,
+    .nav-container,
+    .pay-tips,
+    .order-info,
+    .pay-footer {
+        width: 95%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .step-indicator {
+        flex-direction: column;
+        gap: 20px;
+        padding: 0;
+    }
+
+    .step-line {
+        width: 3px;
+        height: 40px;
+        margin: 5px 0;
+    }
+
+    .step-line::after {
+        width: 100%;
+        height: 0;
+        top: 0;
+        left: 0;
+    }
+
+    .step-line.active::after {
+        height: 100%;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 20px;
+    }
+
+    .info-label {
+        width: 100%;
+    }
+
+    .pay-footer {
+        align-items: stretch;
+    }
+
+    .total-price {
+        text-align: center;
+        padding: 15px 0;
+    }
+
+    .pay-btn {
+        width: 100%;
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .app-download-nav {
+        margin-left: 0;
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .tip-urgent,
+    .tip-normal {
+        padding: 20px;
+        font-size: 14px;
+    }
+
+    .countdown {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 10px 0;
+    }
+
+    .total-price {
+        font-size: 18px;
+        padding: 10px 0;
+    }
+
+    .total-price span {
+        font-size: 28px;
+    }
+
+    .pay-btn {
+        height: 50px;
+        font-size: 16px;
+    }
+}

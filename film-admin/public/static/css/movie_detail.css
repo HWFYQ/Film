@@ -1,0 +1,439 @@
+/* movie_detail.css - 电影详情页专属样式 */
+
+/* 顶部Banner样式 */
+.banner {
+    width: 100%;
+    min-width: 1200px;
+    background: #392f59 no-repeat center top; /* 背景图在JSP中动态注入 */
+    background-size: cover;
+    position: relative;
+}
+.banner-mask {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(57, 47, 89, 0.95), rgba(57, 47, 89, 0.9));
+    padding: 40px 0;
+}
+.banner-content {
+    width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+}
+.banner-poster {
+    width: 240px;
+    height: 330px;
+    border: 4px solid #fff;
+    margin-right: 30px;
+    position: relative;
+    z-index: 10;
+}
+.banner-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.banner-info {
+    flex: 1;
+    color: #fff;
+    height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+.movie-name {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+.movie-ename {
+    font-size: 18px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+.movie-detail-item {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+.bottom-container {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 250px;
+    margin-right: 30px;
+}
+.btn-row {
+    display: flex;
+    gap: 10px;
+}
+.btn-action {
+    display: inline-block;
+    padding: 10px 0;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s;
+}
+.btn-wish, .btn-score {
+    flex: 1;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+}
+.btn-wish.active {
+    background: rgba(255, 255, 255, 0.4);
+}
+.btn-wish.active i {
+    color: #ef4238;
+}
+.btn-buy-ticket {
+    background: #ef4238;
+    color: #fff;
+    width: 100%;
+}
+.btn-buy-ticket:hover {
+    background: #d63025;
+}
+
+/* 评分区域样式 */
+.rating-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    min-width: 180px;
+    color: #fff;
+    margin-top: -50px;
+}
+.rating-label {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.rating-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+    width: 100%;
+    align-items: flex-start; /* 修改为flex-start，确保顶部对齐 */
+    margin-top: 10px; /* 添加一点上边距 */
+}
+.rating-stars i {
+    color: #ffb400;
+    font-size: 11px; /* 缩小五角星 */
+}
+.rating-score {
+    font-size: 30px;
+    color: #ffb400;
+    margin-left: auto;
+    align-self: flex-start; /* 确保自身顶部对齐 */
+}
+.rating-score sub {
+    font-size: 14px;
+}
+.rating-count {
+    font-size: 11px;
+    margin-top: 0;
+}
+.rating-stars {
+    margin-bottom: -2px; /* 使用负边距来减少与评分人数的间距 */
+}
+.boxoffice-label {
+    font-size: 12px;
+    margin-top: 12px;
+}
+.boxoffice-value {
+    font-size: 24px;
+    line-height: 40px;
+}
+.rating-stars-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    align-self: flex-start; /* 确保容器顶部对齐 */
+}
+
+/* 主体内容容器 */
+.main-container {
+    width: 1200px;
+    margin: 0 auto;
+    margin-top: 60px;
+    display: flex;
+}
+.main-content {
+    width: 730px;
+    margin-right: 70px;
+}
+.sidebar {
+    width: 360px;
+}
+
+/* 模块通用样式 */
+.module {
+    margin-bottom: 60px;
+}
+.module-title {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    padding-left: 10px;
+    border-left: 4px solid #ef4238;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.module-title a {
+    font-size: 14px;
+    color: #999;
+    font-weight: normal;
+    text-decoration: none;
+}
+.module-title a:hover {
+    color: #ef4238;
+}
+
+/* 演职人员列表 */
+.cast-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+}
+.cast-item {
+    width: 128px;
+    margin: 0 10px 20px;
+    text-align: center;
+}
+.cast-avatar {
+    width: 128px;
+    height: 170px;
+    background: #f0f0f0;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.cast-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.cast-name {
+    font-size: 16px;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cast-role {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 剧照列表 */
+.photo-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -5px;
+}
+.photo-item {
+    width: 140px;
+    height: 93px;
+    margin: 5px;
+    overflow: hidden;
+}
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.photo-item:hover img {
+    transform: scale(1.1);
+}
+
+/* 相关电影 */
+.related-movie-item {
+    display: flex;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+.related-movie-item:hover {
+    background: #f8f8f8;
+}
+.related-poster {
+    width: 80px;
+    height: 112px;
+    margin-right: 15px;
+}
+.related-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.related-info h3 {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+.related-info h3 a {
+    color: #333;
+    text-decoration: none;
+}
+.related-info h3 a:hover {
+    color: #ef4238;
+}
+.related-info p {
+    font-size: 14px;
+    color: #ffb400;
+    margin: 0;
+}
+.related-info .related-type {
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+}
+
+/* 标签页导航 */
+.nav-tabs {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 30px;
+    display: flex;
+}
+.nav-item {
+    padding: 10px 30px;
+    font-size: 18px;
+    color: #333;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+}
+.nav-item:hover {
+    color: #ef4238;
+}
+.nav-item.active {
+    color: #ef4238;
+}
+.nav-item.active:after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 2px;
+    background: #ef4238;
+}
+
+/* 评论区样式 */
+#comment-section .comment-form {
+    margin-bottom: 20px;
+    background: #f8f8f8;
+    padding: 20px;
+    border-radius: 4px;
+}
+#comment-section .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+#comment-section .comment-btn {
+    background: #ef4238;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+#comment-section .comment-btn:hover {
+    background: #d63025;
+}
+#comment-section .login-tip {
+    margin-bottom: 20px;
+    text-align: center;
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 4px;
+}
+#comment-section .login-tip p {
+    margin-bottom: 10px;
+    color: #666;
+}
+#comment-section .login-link {
+    background: #ef4238;
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+}
+#comment-section .comment-item {
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+    display: flex;
+}
+#comment-section .user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 15px;
+    background: #eee;
+}
+#comment-section .user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+#comment-section .comment-content {
+    flex: 1;
+}
+#comment-section .comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+#comment-section .user-name {
+    font-weight: bold;
+    color: #333;
+}
+#comment-section .comment-time {
+    color: #999;
+    font-size: 12px;
+}
+#comment-section .comment-score {
+    color: #ffb400;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+#comment-section .comment-text {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 剧情简介样式 */
+.module p {
+    line-height: 28px;
+    font-size: 16px;
+    color: #333;
+    text-indent: 2em;
+}

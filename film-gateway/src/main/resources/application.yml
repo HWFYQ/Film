@@ -1,0 +1,105 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: film-gateway
+  codec:
+    max-in-memory-size: 10MB
+  config:
+    import: "optional:nacos:${spring.application.name}.yml"
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: public
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+      routes:
+        # 管理员电影服务
+        - id: film-admin-movie
+          uri: lb://film-movie
+          predicates:
+            - Path=/admin/movie/**
+        # 管理员影院服务
+        - id: film-admin-cinema
+          uri: lb://film-cinema
+          predicates:
+            - Path=/admin/cinema/**
+        # 管理员放映厅服务
+        - id: film-admin-hall
+          uri: lb://film-cinema
+          predicates:
+            - Path=/admin/hall/**
+        # 管理员场次服务
+        - id: film-admin-session
+          uri: lb://film-cinema
+          predicates:
+            - Path=/admin/session/**
+        # 管理员订单服务
+        - id: film-admin-order
+          uri: lb://film-order
+          predicates:
+            - Path=/admin/order/**
+        # 管理员评论服务
+        - id: film-admin-comment
+          uri: lb://film-movie
+          predicates:
+            - Path=/admin/comment/**
+        # 管理员服务
+        - id: film-admin
+          uri: lb://film-user
+          predicates:
+            - Path=/admin/**
+        # 用户服务
+        - id: film-user
+          uri: lb://film-user
+          predicates:
+            - Path=/api/user/**
+        # 电影服务
+        - id: film-movie
+          uri: lb://film-movie
+          predicates:
+            - Path=/api/movie/**,/api/calendar/**,/static/**
+        # 影院服务
+        - id: film-cinema
+          uri: lb://film-cinema
+          predicates:
+            - Path=/api/cinema/**
+        # 订单服务
+        - id: film-order
+          uri: lb://film-order
+          predicates:
+            - Path=/api/order/**
+        # 场次服务
+        - id: film-session
+          uri: lb://film-cinema
+          predicates:
+            - Path=/api/session/**
+        # 评论服务
+        - id: film-comment
+          uri: lb://film-movie
+          predicates:
+            - Path=/api/comment/**
+        # 支付服务
+        - id: film-pay
+          uri: lb://film-order
+          predicates:
+            - Path=/api/pay/**
+        # AI助手服务
+        - id: film-ai
+          uri: lb://film-movie
+          predicates:
+            - Path=/api/ai/**
+
+logging:
+  level:
+    org.springframework.cloud.gateway: debug
