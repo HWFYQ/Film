@@ -68,9 +68,9 @@
 
 ![支付宝沙箱在线支付页面](docs/images/online-payment.png)
 
-### 6. 我的订单
+### 6. 订单管理
 
-![我的订单页面](docs/images/my-orders.png)
+![订单管理页面](docs/images/order-management.png)
 
 ## 技术栈
 
