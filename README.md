@@ -44,6 +44,34 @@
 - 订单过期处理与支付回调处理。
 - 集成 Coze 智能体和支付宝沙箱能力。
 
+## 主要页面展示
+
+以下截图展示了从浏览影片、筛选影院、选择场次到在线选座、支付和订单管理的完整购票流程。
+
+### 1. 平台首页浏览
+
+![平台首页浏览页面](docs/images/platform-home.png)
+
+### 2. 影院查询
+
+![影院查询页面](docs/images/cinema-search.png)
+
+### 3. 选择场次
+
+![选择场次页面](docs/images/session-selection.png)
+
+### 4. 在线选座
+
+![在线选座页面](docs/images/seat-selection.png)
+
+### 5. 在线支付
+
+![支付宝沙箱在线支付页面](docs/images/online-payment.png)
+
+### 6. 我的订单
+
+![我的订单页面](docs/images/my-orders.png)
+
 ## 技术栈
 
 | 分类 | 技术 |
